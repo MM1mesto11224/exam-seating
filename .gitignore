@@ -1,0 +1,16 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+*.iml
+.vscode/
+# مجلد المفاتيح الخاص بك: لا يُرفع أبداً
+*.jks
+*.keystore
+key.properties
+android/key.properties
+android/app/*.jks
+local.properties
+signing/

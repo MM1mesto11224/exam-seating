@@ -1,0 +1,32 @@
+name: exam_seating
+description: توزيع الطلاب على القاعات الامتحانية - من عمل المدرس محمد مسطو
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  file_picker: ^8.0.0
+  excel: 4.0.3
+  csv: ^6.0.0
+  pdf: ^3.11.0
+  printing: ^5.13.0
+  archive: ^3.6.0
+  path_provider: ^2.1.0
+  share_plus: ^10.0.0
+  url_launcher: ^6.3.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  # أضف خط Cairo (مجاني) في assets/fonts ثم فعّل:
+  # fonts:
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: assets/fonts/Cairo-Bold.ttf
+  #         weight: 700
