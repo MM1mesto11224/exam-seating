@@ -26,8 +26,16 @@ jobs:
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=upload-keystore.jks\n' \
             "$KEYSTORE_PASSWORD" "$KEY_PASSWORD" "$KEY_ALIAS" > android/key.properties
           python3 tools/setup_android_signing.py
-          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts || true
-          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/' android/app/build.gradle || true
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/force-compile-sdk.gradle <<'EOF'
+          allprojects {
+              afterEvaluate { p ->
+                  if (p.hasProperty('android')) {
+                      p.android.compileSdkVersion 36
+                  }
+              }
+          }
+          EOF
       - run: flutter pub get
       - run: flutter test
       - run: flutter build apk --release
@@ -58,41 +66,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
-      - uses: subosito/flutter-action@v2
-        with: { channel: stable, cache: true }
-      - run: flutter create . --org com.mesto --project-name exam_seating --platforms=android,windows,linux,macos
-      - run: flutter pub get
-      - run: flutter build linux --release
-      - run: tar -czf exam-seating-linux.tar.gz -C build/linux/x64/release/bundle .
-      - uses: actions/upload-artifact@v4
-        with: { name: linux, path: exam-seating-linux.tar.gz }
-
-  macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with: { channel: stable, cache: true }
-      - run: flutter create . --org com.mesto --project-name exam_seating --platforms=android,windows,linux,macos
-      - run: flutter pub get
-      - run: flutter build macos --release
-      - run: cd build/macos/Build/Products/Release && zip -qr "$GITHUB_WORKSPACE/exam-seating-macos.zip" *.app
-      - uses: actions/upload-artifact@v4
-        with: { name: macos, path: exam-seating-macos.zip }
-
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [android, windows, linux, macos]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: dist }
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/**/*.apk
-            dist/**/*.aab
-            dist/**/*.zip
-            dist/**/*.tar.gz
+      -
