@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'models.dart';
 import 'seating.dart';
 import 'importer.dart';
+import 'about.dart';
 
 class AppState extends ChangeNotifier {
   final halls = <Hall>[];
@@ -61,13 +62,17 @@ class _ShellState extends State<Shell> {
         0 => const HallsPage(),
         1 => const StudentsPage(),
         2 => const DistributePage(),
+        4 => const AboutPage(),
         _ => Center(child: Text('${items[i].$2}: تُبنى في المرحلة 3 و4')),
       };
 
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.of(context).size.width > 800;
-    final body = ListenableBuilder(listenable: app, builder: (_, __) => page());
+    final body = Column(children: [
+      Expanded(child: ListenableBuilder(listenable: app, builder: (_, __) => page())),
+      const CreditFooter(),
+    ]);
     return Scaffold(
       appBar: AppBar(
         title: Text(items[i].$2),
