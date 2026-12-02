@@ -28,6 +28,8 @@ jobs:
           python3 tools/setup_android_signing.py
           mkdir -p ~/.gradle/init.d
           cp tools/force-compile-sdk.gradle ~/.gradle/init.d/force-compile-sdk.gradle
+      - name: App display name
+        run: sed -i 's/android:label="[^"]*"/android:label="توزيع الطلاب على القاعات الامتحانية"/' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter test

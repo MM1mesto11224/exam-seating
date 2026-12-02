@@ -23,7 +23,7 @@ class ExamSeatingApp extends StatelessWidget {
   const ExamSeatingApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'توزيع الطلاب على القاعات',
+        title: 'توزيع الطلاب على القاعات الامتحانية',
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
