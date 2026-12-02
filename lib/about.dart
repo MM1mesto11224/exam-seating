@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ContactLink {
@@ -15,18 +14,18 @@ class ContactLink {
 }
 
 const contacts = <ContactLink>[
-  ContactLink('اتصال', '0944943481', FontAwesomeIcons.phone, Color(0xFF2E7D32),
+  ContactLink('اتصال', '0944943481', Icons.call, Color(0xFF2E7D32),
       'tel:0944943481', '0944943481'),
-  ContactLink('واتساب (الرقم)', '0944943481', FontAwesomeIcons.whatsapp,
+  ContactLink('واتساب (الرقم)', '0944943481', Icons.chat,
       Color(0xFF25D366), 'https://wa.me/963944943481', '0944943481'),
-  ContactLink('واتساب (المعرّف)', '@mohammed1mesto', FontAwesomeIcons.whatsapp,
+  ContactLink('واتساب (المعرّف)', '@mohammed1mesto', Icons.alternate_email,
       Color(0xFF128C7E), 'https://wa.me/mohammed1mesto', '@mohammed1mesto'),
-  ContactLink('تيليغرام', '@Mohammed_Mesto', FontAwesomeIcons.telegram,
+  ContactLink('تيليغرام', '@Mohammed_Mesto', Icons.send,
       Color(0xFF229ED9), 'https://t.me/Mohammed_Mesto', '@Mohammed_Mesto'),
   ContactLink(
       'فيسبوك',
       'صفحتي على فيسبوك',
-      FontAwesomeIcons.facebook,
+      Icons.facebook,
       Color(0xFF1877F2),
       'https://www.facebook.com/share/1Dkdeasus6/',
       'https://www.facebook.com/share/1Dkdeasus6/'),
@@ -75,7 +74,7 @@ class CreditFooter extends StatelessWidget {
                   iconSize: 20,
                   visualDensity: VisualDensity.compact,
                   color: c.color,
-                  icon: FaIcon(c.icon),
+                  icon: Icon(c.icon),
                   onPressed: () => openContact(context, c),
                 ),
             ],
@@ -117,7 +116,7 @@ class AboutPage extends StatelessWidget {
                   alignment: AlignmentDirectional.centerStart,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14)),
-              icon: FaIcon(c.icon, color: c.color),
+              icon: Icon(c.icon, color: c.color),
               label: Text('${c.label}   ${c.hint}'),
               onPressed: () => openContact(context, c),
             ),
