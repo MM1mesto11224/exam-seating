@@ -29,6 +29,7 @@ jobs:
           mkdir -p ~/.gradle/init.d
           cp tools/force-compile-sdk.gradle ~/.gradle/init.d/force-compile-sdk.gradle
       - run: flutter pub get
+      - run: dart run flutter_launcher_icons
       - run: flutter test
       - run: flutter build apk --release
       - run: flutter build appbundle --release
@@ -48,6 +49,7 @@ jobs:
         with: { channel: stable, cache: true }
       - run: flutter create . --org com.mesto --project-name exam_seating --platforms=android,windows,linux,macos
       - run: flutter pub get
+      - run: dart run flutter_launcher_icons
       - run: flutter build windows --release
       - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath exam-seating-windows.zip
       - uses: actions/upload-artifact@v4
@@ -75,6 +77,7 @@ jobs:
         with: { channel: stable, cache: true }
       - run: flutter create . --org com.mesto --project-name exam_seating --platforms=android,windows,linux,macos
       - run: flutter pub get
+      - run: dart run flutter_launcher_icons
       - run: flutter build macos --release
       - run: cd build/macos/Build/Products/Release && zip -qr "$GITHUB_WORKSPACE/exam-seating-macos.zip" *.app
       - uses: actions/upload-artifact@v4

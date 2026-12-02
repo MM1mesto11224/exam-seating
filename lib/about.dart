@@ -94,7 +94,12 @@ class AboutPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        const Icon(Icons.event_seat, size: 64),
+        Center(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(22),
+            child: Image.asset('assets/icon/icon.png', width: 96, height: 96),
+          ),
+        ),
         const SizedBox(height: 8),
         Text('توزيع الطلاب على القاعات الامتحانية',
             textAlign: TextAlign.center, style: t.headlineSmall),
